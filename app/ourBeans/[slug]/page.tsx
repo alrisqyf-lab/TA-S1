@@ -1,4 +1,5 @@
 
+import { Suspense } from "react";
 import Header from "@/components/header";
 import Footer from "@/components/footer";
 import Image from "next/image";
@@ -13,7 +14,7 @@ type Props = {
   }>;
 };
 
-const ProductDetailPage = async ({ params }: Props) => {
+async function ProductDetailContent({ params }: Props) {
   const { slug } = await params;
 
   const product = products.find(
@@ -31,7 +32,6 @@ const ProductDetailPage = async ({ params }: Props) => {
       maximumFractionDigits: 0,
     }).format(price);
   };
-  
 
   return (
     <>
@@ -39,7 +39,6 @@ const ProductDetailPage = async ({ params }: Props) => {
 
       <main className="min-h-screen bg-[#FFF8F2] px-6 py-10 md:px-10 lg:px-16 lg:py-16">
         <div className="mx-auto max-w-7xl">
-
           <Link
             href="/ourBeans"
             className="text-xs uppercase tracking-widest text-[#795B48] hover:text-[#34251F]"
@@ -48,7 +47,6 @@ const ProductDetailPage = async ({ params }: Props) => {
           </Link>
 
           <div className="mt-8 grid grid-cols-1 gap-10 md:grid-cols-2 lg:gap-16">
-
             <div className="relative min-h-[350px] overflow-hidden rounded-md bg-[#F3E9DF] md:min-h-[500px]">
               <Image
                 src={product.image}
@@ -67,7 +65,6 @@ const ProductDetailPage = async ({ params }: Props) => {
             </div>
 
             <div className="flex flex-col justify-center">
-
               <p className="text-[10px] font-semibold uppercase tracking-[0.25em] text-[#795B48]">
                 SÉRÉN SPECIALTY COFFEE
               </p>
@@ -91,7 +88,6 @@ const ProductDetailPage = async ({ params }: Props) => {
               </div>
 
               <div className="mt-7 grid grid-cols-2 gap-5">
-
                 <div>
                   <p className="text-[10px] uppercase tracking-widest text-[#8C8177]">
                     Origin
@@ -127,7 +123,6 @@ const ProductDetailPage = async ({ params }: Props) => {
                     {product.weight}
                   </p>
                 </div>
-
               </div>
 
               <div className="mt-10">
@@ -138,7 +133,6 @@ const ProductDetailPage = async ({ params }: Props) => {
                   Explore More Beans
                 </Link>
               </div>
-
             </div>
           </div>
         </div>
@@ -147,6 +141,20 @@ const ProductDetailPage = async ({ params }: Props) => {
       <Footer />
     </>
   );
-};
+}
 
-export default ProductDetailPage;
+export default function ProductDetailPage({ params }: Props) {
+  return (
+    <Suspense
+      fallback={
+        <div className="flex min-h-screen items-center justify-center bg-[#FFF8F2]">
+          <p className="text-sm text-[#795B48]">
+            Loading product details...
+          </p>
+        </div>
+      }
+    >
+      <ProductDetailContent params={params} />
+    </Suspense>
+  );
+}
