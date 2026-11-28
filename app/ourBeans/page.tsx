@@ -5,8 +5,11 @@ import Header from "@/components/header";
 import Footer from "@/components/footer";
 import Link from "next/link";
 import Image from "next/image";
-import { products } from "@/Data/data";
+import { Product, products } from "@/Data/data";
 import { useMemo, useState } from "react";
+import { addToCart } from "@/lib/cart";
+import { toast } from "sonner";
+import { createSlug } from "@/lib/slug";
 
 const DashboardPage = () => {
   const [search, setSearch] = useState("");
@@ -18,6 +21,11 @@ const DashboardPage = () => {
     "Robusta",
     "Blend",
   ];
+
+  const handleAddToBag = (product: Product) => {
+  addToCart(product);
+  toast.success(`${product.name} added to your bag!`);
+};
 
   const filteredProducts = useMemo(() => {
     return products.filter((product) => {
@@ -48,7 +56,8 @@ const DashboardPage = () => {
   };
 
   return (
-    <Header>
+    <>
+    <Header/>
       <div className="bg-[#FFF8F2] min-h-screen">
 
         <section className="bg-[#FFDCC7] px-6 md:px-10 lg:px-16 py-12 md:py-16">
@@ -200,11 +209,11 @@ const DashboardPage = () => {
                         </div>
 
                         <Link
-                          href={`/ourBeans/${product.id}`}
-                          className="bg-[#34251F] text-white px-4 py-3 text-[9px] font-semibold tracking-wider uppercase rounded-sm hover:bg-[#795B48] transition"
-                        >
-                          View Details
-                        </Link>
+                            href={`/ourBeans/${createSlug(product.name)}`}
+                            className="bg-[#34251F] text-white px-4 py-3 text-[9px] font-semibold tracking-wider uppercase rounded-sm hover:bg-[#795B48] transition"
+                          >
+                            View Details
+                          </Link>
 
                       </div>
 
@@ -240,7 +249,7 @@ const DashboardPage = () => {
         <Footer />
 
       </div>
-    </Header>
+    </>
   );
 };
 

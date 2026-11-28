@@ -19,16 +19,16 @@ const footer = () => {
                 Navigation
               </h1>
               <ul className="mt-3 space-y-2">
-                <li><Link href="/dashboard" className="hover:text-[#6a4a3d] transition text-[#34251F]">
+                <li><Link href="/" className="hover:text-[#6a4a3d] transition text-[#34251F]">
                   Home
                 </Link></li>
-                <li><Link href="/ourMenu" className="hover:text-[#6a4a3d] transition text-[#34251F]">
+                <li><Link href="/ourBeans" className="hover:text-[#6a4a3d] transition text-[#34251F]">
                   Our Beans
                 </Link></li>
-                <li><Link href="/Subscription" className="hover:text-[#6a4a3d] transition text-[#34251F]">
+                <li><Link href="/subscribe" className="hover:text-[#6a4a3d] transition text-[#34251F]">
                   Subscribe
                 </Link></li>
-                <li><Link href="/visitUs" className="hover:text-[#6a4a3d] transition text-[#34251F]">
+                <li><Link href="/visit" className="hover:text-[#6a4a3d] transition text-[#34251F]">
                   Visit Us
                 </Link></li>
               </ul>
@@ -62,7 +62,7 @@ const footer = () => {
               </p>
               <Link
                 href="/admin"
-                className="text-xs tracking-widest text-[#ffe7cbfe] hover:text-[#34251F] transition">
+                className="text-xs tracking-widest text-[#ffe7cbfe] hover:text-[#34251F] transition cursor-pointer">
                 ADMIN PORTAL
               </Link>
             </div>

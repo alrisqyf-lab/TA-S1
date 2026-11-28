@@ -1,5 +1,3 @@
-import image from "next/image";
-
 export type Category = "All Products" | "Arabica" | "Robusta" | "Blend";
 
 export type Product = {
